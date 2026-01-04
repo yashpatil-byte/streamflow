@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  streamflow-worker1:
+    build: .
+    environment:
+      - WORKER_ID=1
+      - NUM_WORKERS=4
+    ports:
+      - "9091:9090"
+    networks:
+      - streamflow-net
+
+  streamflow-worker2:
+    build: .
+    environment:
+      - WORKER_ID=2
+      - NUM_WORKERS=4
+    ports:
+      - "9092:9090"
+    networks:
+      - streamflow-net
+
+  streamflow-worker3:
+    build: .
+    environment:
+      - WORKER_ID=3
+      - NUM_WORKERS=4
+    ports:
+      - "9093:9090"
+    networks:
+      - streamflow-net
+
+  streamflow-worker4:
+    build: .
+    environment:
+      - WORKER_ID=4
+      - NUM_WORKERS=4
+    ports:
+      - "9094:9090"
+    networks:
+      - streamflow-net
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./docker/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9095:9090"
+    networks:
+      - streamflow-net
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - streamflow-net
+
+networks:
+  streamflow-net:
+    driver: bridge
+
